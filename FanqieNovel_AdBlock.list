@@ -1,7 +1,6 @@
 # 番茄小说去广告 — Loon 远程规则集 (.list)
-# 整合来源: abclq/home-dns-adblock + liidolidol/fanqie-hongguo-adblock (已剔除高误伤规则)
 # 用法: Loon -> 配置 -> 分流规则 -> 远程规则 -> 添加此文件 URL -> 策略选择 REJECT
-# 注意: 远程规则集由 Loon 统一绑定 REJECT 策略，因此不含白名单 DIRECT 规则
+# 注意: 纯规则集无法按路径返回空 JSON 或区分激励视频；推荐优先使用 FanqieNovel_AdBlock.lpx 插件
 
 # --- 阻断字节 HTTPDNS（防绕过域名分流）---
 DOMAIN-SUFFIX,httpdns.bytedance.com
@@ -28,9 +27,12 @@ DOMAIN-KEYWORD,mgsdk-sign.byteimg.com
 DOMAIN-KEYWORD,luckycat.byteimg.com
 
 # --- 字节广告计费 & 小游戏广告位 ---
+DOMAIN-SUFFIX,ad.zijieapi.com
+DOMAIN-SUFFIX,ads3-normal.zijieapi.com
 DOMAIN-SUFFIX,ads3-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads3-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,ads3-normal-lq.zijieapi.com
+DOMAIN-SUFFIX,ads5-normal.zijieapi.com
 DOMAIN-SUFFIX,ads5-normal-hl.zijieapi.com
 DOMAIN-SUFFIX,ads5-normal-lf.zijieapi.com
 DOMAIN-SUFFIX,ads5-normal-lq.zijieapi.com
@@ -45,6 +47,8 @@ DOMAIN-SUFFIX,ma.zijieapi.com
 # --- 穿山甲广告 SDK & 巨量引擎 ---
 DOMAIN-SUFFIX,ad.toutiao.com
 DOMAIN-SUFFIX,pangle.io
+DOMAIN-SUFFIX,pglstatp.com
+DOMAIN-SUFFIX,pglstatp-toutiao.com
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com
 DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com
 DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao1.com
@@ -52,7 +56,7 @@ DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao2.com
 DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao3.com
 DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao4.com
 DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao5.com
-DOMAIN-SUFFIX,pglstatp-toutiao.com
+DOMAIN-KEYWORD,pangolin-sdk-toutiao
 DOMAIN-SUFFIX,oceanengine.com
 
 # --- 广告位调度 (TNC) ---
@@ -61,20 +65,35 @@ DOMAIN-SUFFIX,tnc0-alisc1.zijieapi.com
 DOMAIN-SUFFIX,tnc3-aliec2.zijieapi.com
 DOMAIN-SUFFIX,tnc3-alisc1.zijieapi.com
 DOMAIN-SUFFIX,tnc0-bjlgy.zijieapi.com
+DOMAIN-SUFFIX,tnc3-aliec1.toutiaoapi.com
+DOMAIN-SUFFIX,tnc3-aliec2.toutiaoapi.com
+DOMAIN-SUFFIX,tnc3-alisc1.toutiaoapi.com
+DOMAIN-SUFFIX,tnc3-bjlgy.toutiaoapi.com
+DOMAIN-SUFFIX,tnc3-aliec2.bytedance.com
+DOMAIN-SUFFIX,tnc3-alisc1.bytedance.com
+DOMAIN-SUFFIX,tnc3-bjlgy.bytedance.com
 
-# --- 番茄小说埋点上报 (-hl / -lf 双线路) ---
+# --- 番茄小说埋点上报 (-hl / -lf / -lq 全线路) ---
 DOMAIN-SUFFIX,log5-applog-hl.fqnovel.com
+DOMAIN-SUFFIX,log3-applog-hl.fqnovel.com
 DOMAIN-SUFFIX,rtlog5-applog-hl.fqnovel.com
 DOMAIN-SUFFIX,rtlog3-applog-hl.fqnovel.com
 DOMAIN-SUFFIX,mon11-misc-hl.fqnovel.com
+DOMAIN-SUFFIX,mon3-misc-hl.fqnovel.com
 DOMAIN-SUFFIX,log5-applog-lf.fqnovel.com
 DOMAIN-SUFFIX,log3-applog-lf.fqnovel.com
 DOMAIN-SUFFIX,rtlog5-applog-lf.fqnovel.com
 DOMAIN-SUFFIX,rtlog3-applog-lf.fqnovel.com
 DOMAIN-SUFFIX,mon11-misc-lf.fqnovel.com
 DOMAIN-SUFFIX,mon3-misc-lf.fqnovel.com
+DOMAIN-SUFFIX,log5-applog-lq.fqnovel.com
+DOMAIN-SUFFIX,log3-applog-lq.fqnovel.com
+DOMAIN-SUFFIX,rtlog5-applog-lq.fqnovel.com
+DOMAIN-SUFFIX,rtlog3-applog-lq.fqnovel.com
+DOMAIN-SUFFIX,mon11-misc-lq.fqnovel.com
+DOMAIN-SUFFIX,mon3-misc-lq.fqnovel.com
 
-# --- 激励视频 / 跳转追踪 / 推广活动 / 实测抓包广告 CDN ---
+# --- 推广活动 / 跳转追踪 / 实测抓包广告 CDN / 通用统计埋点 ---
 DOMAIN-SUFFIX,bdurl.net
 DOMAIN-SUFFIX,zjurl.cn
 DOMAIN-SUFFIX,bdgp.cc
@@ -83,8 +102,6 @@ DOMAIN-SUFFIX,ugsdk.cn
 DOMAIN-SUFFIX,activity-ag.awemeughun.com
 DOMAIN-SUFFIX,sf3-ttcdn-tos.pstatp.com
 DOMAIN-SUFFIX,l2-toutiao-quic-ipv6-ml.gslb.ksyuncdn.com
-DOMAIN-SUFFIX,webcast5-open-hl.douyin.com
-DOMAIN-SUFFIX,webcast5-open-hl.douyin.com.c.dsa.cdnbuild.net
 DOMAIN-SUFFIX,wmzfylgdsz.com
 DOMAIN-SUFFIX,comfylink.com
 DOMAIN-SUFFIX,ndcpp.com
@@ -95,21 +112,12 @@ DOMAIN-SUFFIX,qrstuvwxyzab.com
 DOMAIN-SUFFIX,jomoxc.com
 DOMAIN-SUFFIX,sjxydc.com
 DOMAIN-SUFFIX,zzcdnx.com
-
-# --- 第三方广告组件 & 通用埋点 ---
 DOMAIN-SUFFIX,api.iegadp.qq.com
-DOMAIN-SUFFIX,apd-pcdnwxlogin.teg.tencent-cloud.net
-DOMAIN-SUFFIX,msync-im1-vip6-std.easemob.com
 DOMAIN-SUFFIX,aeventlog.beacon.qq.com
 DOMAIN-SUFFIX,ulogs.umeng.com
 DOMAIN-SUFFIX,cnlogs.umeng.com
 DOMAIN-SUFFIX,errnewlog.umeng.com
 DOMAIN-SUFFIX,ossnt-errlog.umeng.com
-
-# --- 上游社区字节/穿山甲补充规则 ---
-DOMAIN-SUFFIX,ad.zijieapi.com
-DOMAIN-SUFFIX,ads3-normal.zijieapi.com
-DOMAIN-SUFFIX,ads5-normal.zijieapi.com
 DOMAIN-SUFFIX,applog.zijieapi.com
 DOMAIN-SUFFIX,log.zijieapi.com
 DOMAIN-SUFFIX,dm.toutiao.com
@@ -117,10 +125,3 @@ DOMAIN-SUFFIX,monsetting.toutiao.com
 DOMAIN-SUFFIX,tobapplog.ctobsnssdk.com
 DOMAIN-SUFFIX,toblog.ctobsnssdk.com
 DOMAIN-SUFFIX,success.ctobsnssdk.com
-DOMAIN-SUFFIX,tnc3-aliec1.toutiaoapi.com
-DOMAIN-SUFFIX,tnc3-aliec2.toutiaoapi.com
-DOMAIN-SUFFIX,tnc3-alisc1.toutiaoapi.com
-DOMAIN-SUFFIX,tnc3-bjlgy.toutiaoapi.com
-DOMAIN-SUFFIX,tnc3-aliec2.bytedance.com
-DOMAIN-SUFFIX,tnc3-alisc1.bytedance.com
-DOMAIN-SUFFIX,tnc3-bjlgy.bytedance.com
